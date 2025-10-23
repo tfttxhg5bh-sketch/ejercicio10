@@ -1,0 +1,62 @@
+:root {
+    --background: rgb(0, 0, 0);
+    --dark: rgb(165, 90, 90);
+  }
+  
+  * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  
+  .contenedor {
+    background: var(--background);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .box-liquid {
+    position: relative;
+    background: var(--background);
+    border: 0.25rem solid var(--dark);
+    width: 20rem;
+    height: 30rem;
+    overflow: hidden;
+  }
+  
+  .box-liquid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url("img.gif");
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+  }
+  
+  .box-liquid::after {
+    content: "";
+    position: absolute;
+    background: var(--background);
+    height: 200%;
+    width: 200%;
+    bottom: -50%;
+    left: -50%;
+    border-radius: 40%;
+    animation: spin 10s ease-out infinite;
+  }
+  
+  @keyframes spin {
+    0% {
+      transform: translateY(0) rotate(0deg);
+    }
+    100% {
+      transform: translateY(-100%) rotate(-500deg);
+    }
+  }
+  
